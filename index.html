@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佛敎資料總目引得</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;500;700&display=swap">
+<style>
+/* 추사체: 가지고 계신 추사체 파일을 fonts 폴더에 chusa.woff2 (또는 chusa.ttf) 이름으로 넣으면 제호에 적용됩니다 */
+@font-face{font-family:"Chusa";src:url("fonts/chusa.woff2") format("woff2"),url("fonts/chusa.ttf") format("truetype");font-display:swap}
+/* 한 장짜리 메인: 먹색 전시실 한가운데 제호 + 책꽂이 한 칸. 책등 = 메뉴 버튼 */
+:root{
+  --ink:#151515;
+  --ink-2:#1c1c1c;
+  --paper:#ece6da;
+  --muted:#8a847a;
+  --red:#d8372a;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --spine-h:clamp(300px,47vh,500px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#000;
+  color:var(--paper);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(28px,5vh,64px) clamp(16px,4vw,56px) clamp(96px,12vh,124px);
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ── 제호 ───────────────────────── */
+.masthead{text-align:center;margin-top:clamp(18px,4vh,48px);margin-bottom:clamp(30px,6vh,70px)}
+.masthead h1{
+  font-family:"Chusa",var(--serif);font-weight:900;
+  font-size:clamp(30px,4.7vw,66px);
+  letter-spacing:.14em;line-height:1.1;
+  padding-left:.14em; /* 자간 보정 */
+  color:var(--paper);
+}
+.masthead .rule{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:clamp(14px,2.2vh,22px) auto 0;
+  color:var(--muted);font-family:var(--serif);font-size:clamp(11px,1.05vw,14px);letter-spacing:.24em;padding-left:.24em;
+}
+.masthead .seal{
+  display:inline-block;width:.9em;height:.9em;margin-left:.06em;vertical-align:.32em;
+  font-size:clamp(18px,1.9vw,26px);
+}
+
+/* ── 책꽂이 ─────────────────────── */
+.shelf{position:relative;width:min(1180px,100%);margin-top:clamp(44px,10vh,120px)}
+.row{
+  display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,.5vw,7px);
+  padding:0 clamp(8px,2vw,28px);
+}
+.board{
+  position:relative;height:clamp(20px,2.6vh,28px);margin-top:-1px;border-radius:1px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/600px 100%,
+    linear-gradient(180deg,#5e2a1c 0%,#4a1d13 22%,#3a140d 68%,#2a0d08 100%);
+  box-shadow:0 24px 44px rgba(0,0,0,.72), inset 0 -2px 0 rgba(0,0,0,.4);
+}
+.board::before{ /* 윗면 */
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(180deg,#7a3a27,#57241a);opacity:.95;
+}
+.board-shadow{height:40px;margin:0 6%;background:radial-gradient(ellipse at 50% 0,rgba(0,0,0,.55),transparent 70%)}
+
+/* ── 책등 ───────────────────────── */
+.slot{flex:0 1 clamp(120px,15vw,196px);display:flex;will-change:transform,opacity}
+.spine{
+  --tint-a:#eef3f2;--tint-b:#f6eee9;--title:#9a8b6c;--pat:none;
+  position:relative;width:100%;
+  height:var(--spine-h);
+  display:flex;flex-direction:column;
+  padding:clamp(14px,1.8vh,22px) clamp(12px,1.2vw,18px) clamp(12px,1.6vh,18px);
+  text-decoration:none;color:#2b2b2b;
+  background:linear-gradient(170deg,var(--tint-a) 0%,var(--tint-b) 100%);
+
+  border-radius:2px 2px 0 0;
+  box-shadow:
+    inset 6px 0 10px -6px rgba(0,0,0,.18),
+    inset -6px 0 10px -6px rgba(0,0,0,.14),
+    0 -1px 0 rgba(255,255,255,.4) inset;
+  transform-origin:50% 100%;
+  transition:transform .9s cubic-bezier(.22,.61,.36,1), box-shadow .9s ease, filter .9s ease;
+  filter:saturate(.95) brightness(.97);
+  outline:none;
+}
+.spine::before{ /* 탁본: 다섯 권에 걸쳐 한 장으로 이어지는 비천상 */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("art/rubbing.png") no-repeat;
+  background-size:var(--aw,1000px) auto;
+  background-position:calc(var(--ax,0px) * -1) var(--ay,0px);
+  mix-blend-mode:multiply;opacity:.34;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 42%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 42%);
+}
+.s-title,.s-hanja,.s-sub{position:relative;z-index:1}
+.spine::after{ /* 표면 광택 */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 12%,rgba(255,255,255,.18) 30%,transparent 55%,rgba(0,0,0,.08));
+}
+.spine:hover,.spine:focus-visible{
+  transform:translateY(-16px);
+  filter:saturate(1) brightness(1);
+  box-shadow:
+    inset 6px 0 10px -6px rgba(0,0,0,.18),
+    inset -6px 0 10px -6px rgba(0,0,0,.14),
+    0 26px 30px -10px rgba(0,0,0,.65);
+}
+.row:hover .slot:not(:hover) .spine{filter:saturate(.8) brightness(.84)}
+.spine:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.s-title{
+  font-family:var(--sans);font-weight:700;color:var(--title);
+  font-size:clamp(17px,1.65vw,24px);line-height:1.28;letter-spacing:-.01em;
+  word-break:keep-all;
+}
+.s-hanja{
+  font-family:var(--serif);font-weight:600;color:var(--title);opacity:.85;
+  font-size:clamp(12px,1.05vw,15px);letter-spacing:.05em;margin-top:.55em;word-break:keep-all;
+}
+.s-sub{
+  font-family:var(--sans);font-weight:300;color:var(--title);
+  font-size:clamp(11px,.95vw,14px);line-height:1.5;margin-top:.9em;word-break:keep-all;
+}
+
+/* 문양 · 색 — 스크린샷의 다섯 결 */
+.t-asanoha{--tint-a:#e9f0f0;--tint-b:#f6ece8;--title:#a08f6e}
+.t-seigaiha{--tint-a:#f6ece4;--tint-b:#efe9e6;--title:#b08a5f}
+.t-hex{--tint-a:#e6f0f1;--tint-b:#f1e9ec;--title:#8f9a90}
+.t-lattice{--tint-a:#eef3df;--tint-b:#f4efe6;--title:#8c9a78}
+.t-grid{--tint-a:#e2f0f2;--tint-b:#eef0e6;--title:#7f9a9c}
+
+/* 준비 중 */
+.spine.soon{cursor:default}
+
+/* ── 하단 ───────────────────────── */
+footer{
+  position:absolute;left:0;right:0;bottom:clamp(16px,3vh,30px);padding:0 16px;
+  font-family:var(--sans);font-size:12px;line-height:1.7;color:#6f6a62;text-align:center;word-break:keep-all;
+}
+footer p{margin:0}
+footer .f1{color:#8a847a}
+footer .f1 b{color:#a59f94;font-weight:500}
+footer .f2{margin-top:4px;font-size:11px;color:#5a554e}
+footer .f2 b{font-weight:500;color:#6f6a62}
+footer i{font-style:normal;color:#4a4640;margin:0 .35em}
+footer small{font-size:.92em;color:#6f6a62}
+footer a{color:#a59f94;text-decoration:underline;text-decoration-color:#4a4640;text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
+footer a:hover{color:#f0a04a;text-decoration-color:#f0a04a}
+
+
+/* ── 오프닝 연출 ───────────────── */
+.masthead h1{display:flex;justify-content:center;align-items:center;gap:0;padding-left:0;letter-spacing:0}
+.masthead h1 img{display:block;height:clamp(40px,5.4vw,80px);width:auto}
+.masthead h1 span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(6px);
+  animation:ink 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 110ms + 200ms)}
+@keyframes ink{to{opacity:1;filter:blur(0);transform:none}}
+.masthead .rule{opacity:0;animation:fade 1.2s 1.5s forwards}
+.board,.board-shadow{opacity:0;animation:fade 1.6s 1.4s ease forwards}
+.slot{opacity:0;transform:translateY(22px);animation:rise-o 2.2s cubic-bezier(.4,0,.2,1) forwards, rise-t 3s cubic-bezier(.25,.46,.2,1) forwards;animation-delay:calc(var(--i) * 260ms + 1.8s);}
+@keyframes rise-o{to{opacity:1}}
+@keyframes rise-t{to{transform:translateY(0)}}
+@keyframes fade{to{opacity:1}}
+footer{opacity:0;animation:fade 1.6s 3.4s forwards}
+/* 다시 방문(같은 창)하면 바로 보이기 */
+.seen .masthead h1 span,.seen .masthead .rule,.seen .board,.seen .board-shadow,.seen .slot,.seen footer{animation:none;opacity:1;filter:none;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 좁은 화면: 가로로 밀어 보기 */
+@media (max-width:760px){
+  footer{position:static;margin-top:28px;font-size:11px}
+  footer .f2{font-size:10px}
+  .masthead h1 img{height:9.4vw}
+  :root{--spine-h:clamp(300px,58vh,440px)}
+  .row{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:26px;margin-top:-26px;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .slot{flex:0 0 46vw;scroll-snap-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <h1>佛敎資料總目引得</h1>
+  <p class="rule">Buddhist Studies Catalogue &amp; Index</p>
+</header>
+
+<main class="shelf" aria-label="주 메뉴">
+  <nav class="row" id="menu"></nav>
+  <div class="board"></div>
+  <div class="board-shadow"></div>
+</main>
+
+<footer>
+  <p class="f1"><b>DB 祥佛庫</b> copyright ©D.Kang 2020–2026 <i>|</i> <small>email</small> <a href="mailto:pada.dic@gmail.com">pada.dic@gmail.com</a> <i>|</i> <small>kakao open chat</small> <a href="https://open.kakao.com/o/gj0Ry0Pd" target="_blank" rel="noopener">https://open.kakao.com/o/gj0Ry0Pd</a> (pass.5555)</p>
+  <p class="f2">Copyright © 2026 <b>祥佛庫 DB와 大藏經比較目錄瑞</b>. All rights reserved. 등록번호 D-2026-000107 (한국저작권위원회)</p>
+</footer>
+
+<script>
+/* ── 메뉴: 여기만 고치면 됩니다 ──────────────────────
+   title  : 책등 큰 제목 (한글)
+   hanja  : 제목 아래 한자
+   sub    : 부제
+   tone   : asanoha · seigaiha · hex · lattice · grid (바탕색)
+   url    : 링크 (비우면 '準備中'으로 표시)            */
+const MENU = [
+  { title:'僧案', hanja:'Seungan', sub:'Records and Faces of Korean Buddhist Monks',
+    tone:'asanoha', url:'' },
+  { title:'KBCI', hanja:'韓國佛敎引用索引', sub:'Korean Buddhist Citation Index',
+    tone:'seigaiha', url:'' },
+  { title:'Tripitaka', hanja:'大藏經', sub:'The Buddhist Canon and Its Translations',
+    tone:'hex', url:'' },
+  { title:'Library', hanja:'佛法圖書館', sub:'Books, Collections and Series on the Shelf',
+    tone:'lattice', url:'https://lib.soo-soo.net' },
+  { title:'Dictionary', hanja:'佛敎辭典', sub:'A Dictionary of Buddhist Terms',
+    tone:'grid', url:'' },
+];
+
+const row = document.getElementById('menu');
+MENU.forEach(m => {
+  const a = document.createElement(m.url ? 'a' : 'span');
+  a.className = `spine t-${m.tone}` + (m.url ? '' : ' soon');
+  if (m.url) { a.href = m.url; } else { a.tabIndex = 0; a.setAttribute('aria-disabled','true'); }
+  a.innerHTML = `
+    <span class="s-title"></span>
+    <span class="s-hanja"></span>
+    <span class="s-sub"></span>`;
+  a.querySelector('.s-title').textContent = m.title;
+  a.querySelector('.s-hanja').textContent = m.hanja || '';
+  a.querySelector('.s-sub').textContent = m.sub || '';
+  a.title = m.url ? `${m.title} — ${m.url}` : `${m.title} (준비 중)`;
+  const slot = document.createElement('div'); slot.className = 'slot';
+  slot.appendChild(a); row.appendChild(slot);
+});
+
+/* 오프닝: 제호를 한 자씩 */
+const h1 = document.querySelector('.masthead h1');
+h1.setAttribute('aria-label', h1.textContent);
+h1.innerHTML = [...h1.textContent].map((c,i)=>`<span style="--i:${i}" aria-hidden="true"><img src="title/${i+1}.png" alt=""></span>`).join('');
+/* 탁본 위치: 다섯 권 전체 폭에 맞춰 그림을 펼치고, 각 책등이 제 몫의 조각을 보여줌 */
+const ART = { w:692, h:1123, focus:.6, scale:.86, cx:.56 };   // cx: 그림 속 비천상 가로 위치 → 가운데 책에 오게   // focus: 책등 세로 가운데에 올 그림 위치(0=위,1=아래)
+function placeArt(){
+  const sp=[...document.querySelectorAll('.spine')]; if(!sp.length) return;
+  const L=sp[0].offsetParent ? sp[0].parentElement.offsetLeft : 0;
+  const first=sp[0].parentElement, last=sp[sp.length-1].parentElement;
+  const left=first.offsetLeft, right=last.offsetLeft+last.offsetWidth;
+  const span=right-left, aw=span*ART.scale, ah=aw*ART.h/ART.w;
+  const x0=left+span/2-aw*ART.cx, sh=sp[0].offsetHeight;
+  const ay=sh/2-ah*ART.focus;
+  sp.forEach(el=>{const s=el.parentElement;
+    el.style.setProperty('--aw',aw+'px');
+    el.style.setProperty('--ax',(s.offsetLeft-x0)+'px');
+    el.style.setProperty('--ay',ay+'px');});
+}
+placeArt(); addEventListener('resize',placeArt); addEventListener('load',placeArt);
+document.querySelectorAll('.slot').forEach((el,i)=>el.style.setProperty('--i',i));
+try{ if(sessionStorage.getItem('opened')) document.body.classList.add('seen'); sessionStorage.setItem('opened','1'); }catch(e){}
+/* 클릭하면 오프닝 건너뛰기 */
+document.addEventListener('pointerdown',()=>document.body.classList.add('seen'),{once:true});
+document.addEventListener('keydown',()=>document.body.classList.add('seen'),{once:true});
+</script>
+</body>
+</html>
