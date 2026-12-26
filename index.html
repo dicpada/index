@@ -48,7 +48,8 @@ body{
 .masthead .rule{
   display:flex;align-items:center;justify-content:center;gap:14px;
   margin:clamp(14px,2.2vh,22px) auto 0;
-  color:var(--muted);font-family:var(--serif);font-size:clamp(11px,1.05vw,14px);letter-spacing:.24em;padding-left:.24em;
+  font-family:var(--serif);font-size:clamp(11px,1vw,13px);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;
+  color:#c9a85c;background:linear-gradient(90deg,#b8924a,#e6cc8a 50%,#b8924a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
 .masthead .seal{
   display:inline-block;width:.9em;height:.9em;margin-left:.06em;vertical-align:.32em;
@@ -117,6 +118,10 @@ body{
     0 26px 30px -10px rgba(0,0,0,.65);
 }
 .row:hover .slot:not(:hover) .spine{filter:saturate(.8) brightness(.84)}
+/* 회원 전용 책: 조금 어둡게, 마우스를 올려도 반쯤만 밝아짐 */
+.spine.members,.row:hover .slot:not(:hover) .spine.members{filter:saturate(.45) brightness(.6)}
+.spine.members:hover,.spine.members:focus-visible{filter:saturate(.7) brightness(.8)}
+.s-members{position:relative;z-index:1;margin-top:auto;font-family:var(--serif);font-size:clamp(9px,.75vw,11px);letter-spacing:.18em;text-transform:uppercase;color:#5d5a52;opacity:.85}
 .spine:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 .s-title{
@@ -213,24 +218,25 @@ footer{opacity:0;animation:fade 1.6s 3.4s forwards}
    hanja  : 제목 아래 한자
    sub    : 부제
    tone   : asanoha · seigaiha · hex · lattice · grid (바탕색)
-   url    : 링크 (비우면 '準備中'으로 표시)            */
+   url    : 링크
+   members: true 면 회원 전용(어둡게 + 'Members only' 표시). 빼면 다른 책과 같아짐            */
 const MENU = [
   { title:'僧案', hanja:'Seungan', sub:'Records and Faces of Korean Buddhist Monks',
-    tone:'asanoha', url:'' },
+    tone:'asanoha', url:'https://dicpada.github.io/korean-sangha/korean-sangha.html' },
   { title:'KBCI', hanja:'韓國佛敎引用索引', sub:'Korean Buddhist Citation Index',
-    tone:'seigaiha', url:'' },
-  { title:'Tripitaka', hanja:'大藏經', sub:'The Buddhist Canon and Its Translations',
-    tone:'hex', url:'' },
+    tone:'seigaiha', url:'https://dicpada.github.io/kbci/index.html' },
+  { title:'Tripitaka', hanja:'大藏經目錄', sub:'A Catalogue of the Buddhist Canons',
+    tone:'hex', url:'https://dicpada.github.io/tripitaka-catalog/index.html' },
   { title:'Library', hanja:'佛法圖書館', sub:'Books, Collections and Series on the Shelf',
-    tone:'lattice', url:'https://lib.soo-soo.net' },
-  { title:'Dictionary', hanja:'佛敎辭典', sub:'A Dictionary of Buddhist Terms',
-    tone:'grid', url:'' },
+    tone:'lattice', url:'https://lib.soo-soo.net', members:true },
+  { title:'DB', hanja:'祥佛庫', sub:'Database of Buddhology',
+    tone:'grid', url:'https://www.buddhapada.net' },
 ];
 
 const row = document.getElementById('menu');
 MENU.forEach(m => {
   const a = document.createElement(m.url ? 'a' : 'span');
-  a.className = `spine t-${m.tone}` + (m.url ? '' : ' soon');
+  a.className = `spine t-${m.tone}` + (m.url ? '' : ' soon') + (m.members ? ' members' : '');
   if (m.url) { a.href = m.url; } else { a.tabIndex = 0; a.setAttribute('aria-disabled','true'); }
   a.innerHTML = `
     <span class="s-title"></span>
@@ -239,7 +245,8 @@ MENU.forEach(m => {
   a.querySelector('.s-title').textContent = m.title;
   a.querySelector('.s-hanja').textContent = m.hanja || '';
   a.querySelector('.s-sub').textContent = m.sub || '';
-  a.title = m.url ? `${m.title} — ${m.url}` : `${m.title} (준비 중)`;
+  if (m.members) { const t=document.createElement('span'); t.className='s-members'; t.textContent='Members only'; a.appendChild(t); }
+  a.title = m.members ? `${m.title} — 회원 전용 (로그인 필요)` : m.url ? `${m.title} — ${m.url}` : `${m.title} (준비 중)`;
   const slot = document.createElement('div'); slot.className = 'slot';
   slot.appendChild(a); row.appendChild(slot);
 });
