@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法振 · 寫眞 — 佛敎資料總目引得</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+/* 사진첩: 검정 바탕 · 주황(선택) · 금(글자). 왼쪽 이벤트, 오른쪽 사진 격자, 양쪽 여백 같게 */
+:root{
+  --black:#000; --panel:#0b0b0b; --line:rgba(201,168,92,.16);
+  --orange:#e8742c; --orange-hi:#ff9a4a;
+  --gold:#d8bb72; --gold-dim:rgba(216,187,114,.55); --gold-hi:#ffe6a6;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --side:clamp(16px,3vw,48px);          /* 양쪽 바깥 여백 (같게) */
+  --tile:200px;                         /* 사진 칸 크기: 보기 버튼으로 바뀜 */
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--black)}
+body{color:var(--gold);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* 머리줄 */
+.top{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:clamp(18px,3vh,30px) var(--side) 0;max-width:1760px;margin:0 auto;
+  font-family:var(--serif);font-size:13px;letter-spacing:.14em;
+}
+.top a{opacity:.6;transition:opacity .3s,color .3s}
+.top a:hover{opacity:1;color:var(--gold-hi)}
+.top i{font-style:normal;opacity:.3;margin:0 .9em}
+.top .here{color:var(--orange)}
+.top .here a{opacity:1;color:var(--orange)}
+.top .here a:hover{color:var(--orange-hi)}
+
+/* 본문: 왼쪽 메뉴 + 오른쪽 사진 */
+.wrap{
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3vw,48px);
+  padding:clamp(20px,4vh,40px) var(--side) 60px;max-width:1760px;margin:0 auto;
+}
+
+/* ── 왼쪽: 검색 + 이벤트 나무 ── */
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+.search{position:relative;margin-bottom:22px}
+.search input{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+  color:var(--gold-hi);font:inherit;font-size:14px;padding:8px 0 8px 24px;outline:none;transition:border-color .3s;
+}
+.search input::placeholder{color:var(--gold-dim)}
+.search input:focus{border-bottom-color:var(--gold)}
+.search svg{position:absolute;left:0;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--gold-dim);fill:none}
+.artist-name{font-family:var(--serif);font-size:22px;letter-spacing:.16em;color:var(--orange);margin-bottom:4px}
+.artist-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:22px}
+
+.tree,.tree ul{list-style:none}
+.tree .item{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;text-align:left;
+  padding:6px 0;color:var(--gold);opacity:.85;transition:opacity .3s,color .3s,transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.tree .item:hover{opacity:1;color:var(--gold-hi);transform:translateX(3px)}
+.tree .item.on{opacity:1;color:var(--orange)}
+.tree .item .n{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+.tree .lv1>.item{font-family:var(--serif);font-size:16px;letter-spacing:.08em;padding-top:12px}
+.tree .lv1>.item::before{content:"";flex:none;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);margin-right:8px;transition:transform .3s;position:relative;top:-2px}
+.tree .lv1.open>.item::before{transform:rotate(45deg)}
+.tree .lv1>.item .t{flex:1}
+.tree .lv2>.item{font-size:14px;padding-left:16px}
+.tree .lv3>.item{font-size:12px;padding-left:30px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.tree .lv1>ul{display:none}
+.tree .lv1.open>ul{display:block}
+.tree .lv2>ul{display:none}
+.tree .lv2.open>ul{display:block}
+.tree .all{font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.empty{font-size:13px;color:var(--gold-dim);padding:12px 0}
+
+/* ── 오른쪽: 제목줄 + 보기 크기 ── */
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;min-height:40px}
+.bar h1{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.6vw,22px);letter-spacing:.08em;color:var(--gold-hi)}
+.tree .hj{font-style:normal;font-family:var(--serif);font-size:.82em;opacity:.6;margin-left:.5em;letter-spacing:.06em}
+.bar h1 .sub{display:block;margin-top:6px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--gold)}
+.bar h1 small{font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--gold-dim);margin-left:12px}
+.sizes{display:flex;gap:6px}
+.sizes button{width:34px;height:34px;display:grid;place-items:center;border:1px solid transparent;border-radius:3px;opacity:.55;transition:opacity .3s,border-color .3s}
+.sizes button:hover{opacity:1}
+.sizes button.on{opacity:1;border-color:var(--gold-dim)}
+.sizes svg{width:20px;height:20px;fill:var(--gold)}
+.sizes button.on svg{fill:var(--orange)}
+
+/* 날짜 묶음 + 사진 격자 */
+.group{margin-bottom:34px}
+.group h2{
+  display:flex;align-items:baseline;gap:12px;margin-bottom:10px;
+  font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.06em;color:var(--gold);
+}
+.group h2 .place{color:var(--orange)}
+.group h2 .cnt{font-family:var(--sans);font-size:12px;color:var(--gold-dim)}
+.group h2 .dl{margin-left:auto;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--gold-dim);transition:color .3s}
+.group h2 .dl:hover{color:var(--gold-hi)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile),1fr));gap:3px}
+.ph{position:relative;aspect-ratio:1;overflow:hidden;background:#111;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.02);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .4s}
+.ph img.ok{opacity:1;transform:none}
+.ph:hover img{transform:scale(1.04);filter:brightness(1.08)}
+.ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--orange);transition:box-shadow .3s}
+.ph:focus-visible{outline:none}
+.ph:focus-visible::after{box-shadow:inset 0 0 0 2px var(--orange)}
+
+/* ── 크게 보기 상자 ── */
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,0);pointer-events:none;transition:background .4s ease}
+.lb.open{background:rgba(0,0,0,.93);pointer-events:auto}
+.lb .box{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;
+  opacity:0;transform:scale(.96);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.lb.open .box{opacity:1;transform:none}
+.lb .stage{position:relative;display:grid;place-items:center}
+.lb img{max-width:min(88vw,1600px);max-height:78vh;display:block;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:opacity .25s}
+.lb .cap{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;justify-content:center;font-size:13px;letter-spacing:.06em;color:var(--gold)}
+.lb .cap .place{font-family:var(--serif);color:var(--orange);font-size:15px}
+.lb .cap .idx{color:var(--gold-dim);font-variant-numeric:tabular-nums}
+.lb .cap a{color:var(--gold-dim);border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .3s,border-color .3s}
+.lb .cap a:hover{color:var(--gold-hi);border-color:var(--gold)}
+.lb .nav{position:fixed;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:42px;line-height:1;color:var(--gold);opacity:.5;padding:20px;transition:opacity .3s,color .3s}
+.lb .nav:hover{opacity:1;color:var(--gold-hi)}
+.lb .prev{left:max(8px,2vw)} .lb .next{right:max(8px,2vw)}
+.lb .x{position:fixed;top:18px;right:max(14px,2vw);font-size:26px;color:var(--gold);opacity:.6;padding:8px;transition:opacity .3s}
+.lb .x:hover{opacity:1}
+.lb:not(.open) .x,.lb:not(.open) .nav{opacity:0;pointer-events:none}
+.lb .nav,.lb .x{transition:opacity .4s,color .3s}
+
+/* 휴대폰: 메뉴를 위로 */
+@media (max-width:820px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static;max-height:none;overflow:visible}
+  .tree-box{display:none}
+  aside.show .tree-box{display:block}
+  .toggle{display:block!important}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .group h2{flex-wrap:wrap;row-gap:4px}
+  .group h2 .place{width:100%}
+  .group h2 .dl{white-space:nowrap}
+  .sizes{display:none}
+  .lb .nav{font-size:32px;padding:10px}
+}
+.toggle{display:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);padding:6px 0 12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <nav><a href="../../index.html" title="메인화면으로">佛敎資料總目引得</a><i>|</i><a href="https://www.buddhapada.net">祥佛庫</a></nav>
+  <span class="here"><a href="../index.html" title="사진 메뉴로">寫眞</a><i>|</i>法振</span>
+</div>
+
+<div class="wrap">
+  <aside id="side">
+    <div class="search">
+      <svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="장소 · 날짜 검색" autocomplete="off">
+    </div>
+    <div class="artist-name" id="aname"></div>
+    <div class="artist-sub" id="asub"></div>
+    <button class="toggle" id="toggle">이벤트 목록 ▾</button>
+    <div class="tree-box"><ul class="tree" id="tree"></ul></div>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <h1 id="title"></h1>
+      <div class="sizes" id="sizes" aria-label="보기 크기">
+        <button data-s="170" title="보통"><svg viewBox="0 0 20 20"><g id="g4"></g></svg></button>
+        <button data-s="110" title="작게"><svg viewBox="0 0 20 20"><g id="g5"></g></svg></button>
+      </div>
+    </div>
+    <div id="photos"></div>
+  </main>
+</div>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="x" id="lbx" title="닫기 (Esc)">✕</button>
+  <button class="nav prev" id="lbp" title="이전 (←)">‹</button>
+  <button class="nav next" id="lbn" title="다음 (→)">›</button>
+  <div class="box">
+    <div class="stage"><img id="lbimg" alt=""></div>
+    <div class="cap"><span class="place" id="lbplace"></span><span id="lbdate"></span><span class="idx" id="lbidx"></span><a id="lbdl" download>원본 내려받기 ↓</a></div>
+  </div>
+</div>
+
+<script src="albums.js"></script>
+<script>
+/* 시험용 사진 17장 (s02~s18): path 없는 앨범에 돌려 씀 */
+const SAMPLES = Array.from({length:17},(_,i)=>`s${String(i+2).padStart(2,'0')}.jpg`);
+ALBUMS.forEach((a,k)=>{
+  if (!a.photos) a.photos = Array.from({length:a.n},(_,i)=>{ const f=SAMPLES[(i+k*5)%SAMPLES.length]; return {f, o:f}; });
+  a.key = `${a.cat}/${a.place}/${a.date}`;
+});
+const url = (a,kind,p) => !a.path ? `sample/${p.f}`
+  : `${PHOTO_BASE}/${a.path}/${kind}/${encodeURIComponent(kind==='orig'?p.o:p.f)}`;
+const fmt = d => d.replace(/-/g,'.');
+const fullName = a => [a.mountain,a.hanja].filter(Boolean).join(' ');
+
+document.getElementById('aname').textContent = ARTIST.hanja;
+document.getElementById('asub').textContent = `Photographs by ${ARTIST.en}`;
+document.title = `${ARTIST.hanja} · 寫眞 — 佛敎資料總目引得`;
+
+/* ── 왼쪽 나무 ── */
+const tree = document.getElementById('tree');
+let sel = { cat:null, place:null, date:null }, query = '';
+
+function match(a){
+  if (!query) return true;
+  const q = query.replace(/\s+/g,'').toLowerCase();
+  return [a.cat,a.place,a.hanja,a.mountain,a.en,a.region,a.date,fmt(a.date)].filter(Boolean).some(s=>s.replace(/\s+/g,'').toLowerCase().includes(q));
+}
+function buildTree(){
+  const shown = ALBUMS.filter(match);
+  tree.innerHTML = '';
+  const all = document.createElement('li');
+  all.innerHTML = `<button class="item all ${!sel.cat?'on':''}"><span class="t">전체 보기</span><span class="n">${shown.reduce((s,a)=>s+a.photos.length,0)}</span></button>`;
+  all.firstChild.onclick = ()=>choose({});
+  tree.appendChild(all);
+  if (!shown.length){ const e=document.createElement('li'); e.className='empty'; e.textContent='찾는 이벤트가 없어요'; tree.appendChild(e); return; }
+  CATS.forEach(cat=>{
+    const inCat = shown.filter(a=>a.cat===cat); if(!inCat.length) return;
+    const li = document.createElement('li'); li.className='lv1'+(sel.cat===cat||query?' open':'');
+    li.innerHTML = `<button class="item ${sel.cat===cat&&!sel.place?'on':''}"><span class="t"></span><span class="n">${inCat.reduce((s,a)=>s+a.photos.length,0)}</span></button><ul></ul>`;
+    li.querySelector('.t').textContent = cat;
+    li.firstChild.onclick = ()=>{ choose({cat}); };
+    const ul = li.querySelector('ul');
+    [...new Set(inCat.map(a=>a.place))].forEach(place=>{
+      const inPl = inCat.filter(a=>a.place===place);
+      const l2 = document.createElement('li'); l2.className='lv2'+((sel.cat===cat&&sel.place===place)||query?' open':'');
+      l2.innerHTML = `<button class="item ${sel.place===place&&sel.cat===cat&&!sel.date?'on':''}"><span class="t"></span><span class="n">${inPl.reduce((s,a)=>s+a.photos.length,0)}</span></button><ul></ul>`;
+      l2.querySelector('.t').textContent = place;
+      const hj = inPl.find(a=>a.hanja)?.hanja; if (hj) { const h=document.createElement('em'); h.className='hj'; h.textContent=hj; l2.querySelector('.t').appendChild(h); }
+      l2.firstChild.onclick = ()=>choose({cat,place});
+      const u3 = l2.querySelector('ul');
+      inPl.sort((x,y)=>y.date.localeCompare(x.date)).forEach(a=>{
+        const l3 = document.createElement('li'); l3.className='lv3';
+        l3.innerHTML = `<button class="item ${sel.date===a.date&&sel.place===place&&sel.cat===cat?'on':''}"><span>${fmt(a.date)}</span><span class="n">${a.photos.length}</span></button>`;
+        l3.firstChild.onclick = ()=>choose({cat,place,date:a.date});
+        u3.appendChild(l3);
+      });
+      ul.appendChild(l2);
+    });
+    tree.appendChild(li);
+  });
+}
+
+/* ── 오른쪽 사진 ── */
+const photos = document.getElementById('photos'), titleEl = document.getElementById('title');
+let flat = [];   // 지금 화면에 깔린 사진 순서 (크게 보기에서 넘길 때 씀)
+
+function current(){
+  if (query) return ALBUMS.filter(match).sort((x,y)=>y.date.localeCompare(x.date));   // 검색할 때는 전체에서 찾음
+  return ALBUMS.filter(a=>(!sel.cat||a.cat===sel.cat) && (!sel.place||a.place===sel.place) && (!sel.date||a.date===sel.date))
+               .sort((x,y)=>y.date.localeCompare(x.date) || CATS.indexOf(x.cat)-CATS.indexOf(y.cat));
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const im=e.target; im.src=im.dataset.src; io.unobserve(im);} }),{rootMargin:'400px'});
+
+function render(){
+  const list = current(); flat = [];
+  const total = list.reduce((s,a)=>s+a.photos.length,0);
+  const label = query ? `‘${query}’ 검색` : sel.date ? `${sel.place} · ${fmt(sel.date)}` : sel.place || sel.cat || (query ? `‘${query}’ 검색` : '전체');
+  titleEl.innerHTML = '';
+  const one = !query && sel.place && ALBUMS.find(a=>a.place===sel.place && a.hanja);
+  if (one) {
+    titleEl.append(fullName(one)); const sm=document.createElement('small'); sm.textContent=`${total}장`; titleEl.appendChild(sm);
+    const sub=document.createElement('span'); sub.className='sub'; sub.textContent=[one.place,one.en,one.region].filter(Boolean).join('  |  ')+(sel.date?`  ·  촬영 ${fmt(sel.date)}`:''); titleEl.appendChild(sub);
+  } else { titleEl.append(label); const sm=document.createElement('small'); sm.textContent=`${total}장`; titleEl.appendChild(sm); }
+  photos.innerHTML = '';
+  list.forEach(a=>{
+    const g = document.createElement('section'); g.className='group';
+    g.innerHTML = `<h2><span class="place"></span><span>촬영 ${fmt(a.date)}</span><span class="cnt">${a.photos.length}장</span><button class="dl" title="이 앨범 원본 전체를 zip으로 (R2 연결 후)">앨범 전체 내려받기 ↓</button></h2><div class="grid"></div>`;
+    g.querySelector('.place').textContent = a.hanja ? `${fullName(a)} ${a.place}` : a.place;
+    g.querySelector('.dl').onclick = ()=>alert('앨범 전체 내려받기는 사진을 R2에 올린 뒤에 연결돼요.');
+    const grid = g.querySelector('.grid');
+    a.photos.forEach((f)=>{
+      const idx = flat.push({a,f})-1;   // f = { f:보기용·썸네일 파일, o:원본 파일, w, h }
+      const b = document.createElement('button'); b.className='ph'; b.title=`${a.place} · ${fmt(a.date)} · ${f.o}`;
+      const im = document.createElement('img'); im.alt=''; im.dataset.src=url(a,'thumb',f); im.onload=()=>im.classList.add('ok');
+      b.appendChild(im); b.onclick=()=>openLB(idx);
+      grid.appendChild(b); io.observe(im);
+    });
+    photos.appendChild(g);
+  });
+}
+
+function choose(s){
+  sel = { cat:s.cat||null, place:s.place||null, date:s.date||null };
+  const h = [sel.cat,sel.place,sel.date].filter(Boolean).map(encodeURIComponent).join('/');
+  history.replaceState(null,'',h?'#'+h:location.pathname);
+  buildTree(); render(); window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('side').classList.remove('show');
+}
+
+/* 검색 */
+document.getElementById('q').addEventListener('input', e=>{ query=e.target.value.trim(); if(!query) sel={cat:null,place:null,date:null}; buildTree(); render(); });
+
+/* 보기 크기 (선택은 기억) */
+const g4=document.getElementById('g4'), g5=document.getElementById('g5');
+for(let r=0;r<4;r++)for(let c=0;c<4;c++)g4.innerHTML+=`<rect x="${2+c*4.2}" y="${2+r*4.2}" width="3.2" height="3.2"/>`;
+for(let r=0;r<5;r++)for(let c=0;c<5;c++)g5.innerHTML+=`<rect x="${2+c*3.3}" y="${2+r*3.3}" width="2.5" height="2.5"/>`;
+const sizes=[...document.querySelectorAll('#sizes button')];
+function setSize(v){ document.documentElement.style.setProperty('--tile',v+'px'); sizes.forEach(b=>b.classList.toggle('on',b.dataset.s==v)); try{localStorage.setItem('tile',v)}catch(e){} }
+sizes.forEach(b=>b.onclick=()=>setSize(b.dataset.s));
+let saved='170'; try{saved=localStorage.getItem('tile')||'170'}catch(e){}
+if (!['170','110'].includes(saved)) saved='170';
+if (innerWidth>820) setSize(saved);
+
+/* 휴대폰: 이벤트 목록 열고 닫기 */
+document.getElementById('toggle').onclick=()=>document.getElementById('side').classList.toggle('show');
+
+/* ── 크게 보기 ── */
+const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
+let cur=-1;
+function show(i){
+  cur=(i+flat.length)%flat.length; const {a,f}=flat[cur];
+  lbimg.style.opacity=0;
+  const n=new Image(); n.onload=()=>{lbimg.src=n.src;lbimg.style.opacity=1}; n.src=url(a,'web',f);
+  document.getElementById('lbplace').textContent=a.hanja?`${a.hanja} ${a.place}`:a.place;
+  document.getElementById('lbdate').textContent=`${a.cat} · ${fmt(a.date)}`;
+  document.getElementById('lbidx').textContent=`${cur+1} / ${flat.length}`;
+  const dl=document.getElementById('lbdl'); dl.href=url(a,'orig',f); dl.setAttribute('download',`${a.en||a.place}_${a.date}_${f.o}`);
+  dl.textContent = f.w ? `원본 내려받기 ↓  ${f.w}×${f.h}` : '원본 내려받기 ↓';
+  [cur+1,cur-1].forEach(j=>{const p=flat[(j+flat.length)%flat.length]; new Image().src=url(p.a,'web',p.f);});   // 앞뒤 미리 받기
+}
+function openLB(i){ show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+function closeLB(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+document.getElementById('lbx').onclick=closeLB;
+document.getElementById('lbp').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbn').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{ if(e.target===lb||e.target.classList.contains('box')||e.target.classList.contains('stage')) closeLB(); });
+addEventListener('keydown',e=>{ if(!lb.classList.contains('open'))return; if(e.key==='Escape')closeLB(); if(e.key==='ArrowLeft')show(cur-1); if(e.key==='ArrowRight')show(cur+1); });
+let tx=null; lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{ if(tx===null)return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); tx=null; });
+
+/* 주소로 바로 열기: #사찰/해인사/2025-08-08 */
+const h = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+choose({cat:h[0],place:h[1],date:h[2]});
+</script>
+</body>
+</html>

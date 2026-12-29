@@ -119,7 +119,7 @@ body{
 }
 .row:hover .slot:not(:hover) .spine{filter:saturate(.8) brightness(.84)}
 /* 회원 전용 책: 조금 어둡게, 마우스를 올려도 반쯤만 밝아짐 */
-.spine.members,.row:hover .slot:not(:hover) .spine.members{filter:saturate(.45) brightness(.6)}
+.spine.dim,.row:hover .slot:not(:hover) .spine.dim,.spine.members,.row:hover .slot:not(:hover) .spine.members{filter:saturate(.45) brightness(.6)}
 .spine.members:hover,.spine.members:focus-visible{filter:saturate(.7) brightness(.8)}
 .s-members{position:relative;z-index:1;margin-top:auto;font-family:var(--serif);font-size:clamp(9px,.75vw,11px);letter-spacing:.18em;text-transform:uppercase;color:#5d5a52;opacity:.85}
 .spine:focus-visible{outline:2px solid var(--red);outline-offset:3px}
@@ -144,6 +144,7 @@ body{
 .t-hex{--tint-a:#e6f0f1;--tint-b:#f1e9ec;--title:#8f9a90}
 .t-lattice{--tint-a:#eef3df;--tint-b:#f4efe6;--title:#8c9a78}
 .t-grid{--tint-a:#e2f0f2;--tint-b:#eef0e6;--title:#7f9a9c}
+.t-mist{--tint-a:#ebe9f1;--tint-b:#f2ede6;--title:#8b8597}
 
 /* 준비 중 */
 .spine.soon{cursor:default}
@@ -219,6 +220,8 @@ footer{opacity:0;animation:fade 1.6s 3.4s forwards}
    sub    : 부제
    tone   : asanoha · seigaiha · hex · lattice · grid (바탕색)
    url    : 링크
+   dim    : true 면 어둡게 (준비 중인 책)
+   newTab : true 면 새 창으로 열기
    members: true 면 회원 전용(어둡게 + 'Members only' 표시). 빼면 다른 책과 같아짐            */
 const MENU = [
   { title:'僧案', hanja:'Seungan', sub:'Records and Faces of Korean Buddhist Monks',
@@ -227,6 +230,8 @@ const MENU = [
     tone:'seigaiha', url:'https://dicpada.github.io/kbci/index.html' },
   { title:'Tripitaka', hanja:'大藏經目錄', sub:'A Catalogue of the Buddhist Canons',
     tone:'hex', url:'https://dicpada.github.io/tripitaka-catalog/index.html' },
+  { title:'Photography', hanja:'寫眞', sub:'',
+    tone:'mist', url:'photography/index.html', dim:true, newTab:true },
   { title:'Library', hanja:'佛法圖書館', sub:'Books, Collections and Series on the Shelf',
     tone:'lattice', url:'https://lib.soo-soo.net', members:true },
   { title:'DB', hanja:'祥佛庫', sub:'Database of Buddhology',
@@ -236,8 +241,8 @@ const MENU = [
 const row = document.getElementById('menu');
 MENU.forEach(m => {
   const a = document.createElement(m.url ? 'a' : 'span');
-  a.className = `spine t-${m.tone}` + (m.url ? '' : ' soon') + (m.members ? ' members' : '');
-  if (m.url) { a.href = m.url; } else { a.tabIndex = 0; a.setAttribute('aria-disabled','true'); }
+  a.className = `spine t-${m.tone}` + (m.url ? '' : ' soon') + (m.members ? ' members' : '') + (m.dim ? ' dim' : '');
+  if (m.url) { a.href = m.url; if (m.newTab) { a.target = '_blank'; a.rel = 'noopener'; } } else { a.tabIndex = 0; a.setAttribute('aria-disabled','true'); }
   a.innerHTML = `
     <span class="s-title"></span>
     <span class="s-hanja"></span>
